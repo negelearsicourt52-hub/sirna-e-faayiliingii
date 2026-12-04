@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8">
+  <title>Sirna E-Faayiliingii - Mana Murtii Aanaa Nageellee Arsii</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    
+    html, body { 
+      height: 100%; 
+      margin: 0; 
+      overflow: hidden; 
+    }
+
+    body { 
+      display: flex; 
+      background: #ecf0f5; 
+      color: #333; 
+    }
+    
+    .sidebar { 
+      width: 260px; 
+      background: #222d32; 
+      color: #b8c7ce; 
+      flex-shrink: 0; 
+      display: flex; 
+      flex-direction: column; 
+      height: 100vh; 
+      overflow-y: auto; 
+    }
+    
+    .brand { background: #367fa9; color: white; padding: 15px; font-size: 18px; font-weight: bold; text-align: center; }
+    .menu-header { background: #0073b7; color: white; padding: 12px 15px; font-weight: bold; }
+    .sidebar a { display: flex; justify-content: space-between; align-items: center; padding: 11px 15px; color: #b8c7ce; text-decoration: none; border-bottom: 1px solid #2c3b41; font-size: 13px; }
+    .sidebar a:hover, .sidebar a.active { background: #1e282c; color: white; border-left: 3px solid #3c8dbc; }
+    
+    .logout-btn { 
+      background: #dd4b39 !important; 
+      color: white !important; 
+      margin-top: auto; 
+      font-weight: bold;
+      border-bottom: none !important;
+      position: sticky;
+      bottom: 0;
+    }
+    .logout-btn:hover { background: #c23321 !important; }
+
+    .badge { padding: 3px 7px; border-radius: 10px; font-size: 11px; font-weight: bold; color: white; background: #0073b7; }
+    .badge-warning { background: #f39c12; }
+    .badge-success { background: #00a65a; }
+    .badge-danger { background: #dd4b39; }
+
+    .main { 
+      flex: 1; 
+      display: flex; 
+      flex-direction: column; 
+      min-width: 0; 
+      height: 100vh; 
+      overflow-y: auto; 
+    }
+    
+    .topbar { background: #3c8dbc; color: white; padding: 14px 25px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+    .content { padding: 25px; }
+    .box { background: white; border-top: 3px solid #3c8dbc; border-radius: 4px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    
+    .search-container { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; gap: 10px; flex-wrap: wrap; }
+    .search-input { padding: 8px 12px; width: 320px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 13px; }
+    .form-group select, .form-group input, .form-group textarea { width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; }
+    .btn { padding: 8px 14px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; color: white; font-size: 13px; text-decoration: none; display: inline-block; }
+    .btn-primary { background: #0073b7; }
+    .btn-success { background: #00a65a; }
+    .btn-danger { background: #dd4b39; }
+    .btn-warning { background: #f39c12; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { padding: 10px 12px; border: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; color: #333; }
+    .status { padding: 4px 8px; border-radius: 3px; font-weight: bold; font-size: 11px; display: inline-block; background: #e2e8f0; }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="brand">FDMS2 E-Filing</div>
+    <div class="menu-header">✉️ Navigation</div>
+    <a href="/?tab=dashboard" class="{% if tab == 'dashboard' %}active{% endif %}">📊 Dashboard</a>
+    <a href="{% url 'eeruu_form_view' %}">📝 Unkaa Eeruu Haaraa (Form)</a>
+    <a href="/?tab=hidhamaa" class="{% if tab == 'hidhamaa' %}active{% endif %}">📸 Hidhamaa & Webcam</a>
+    <a href="/?tab=eeruu_list" class="{% if tab == 'eeruu_list' %}active{% endif %}">⚖️ Eeruu & Workflow</a>
+    <a href="/?tab=compose" class="{% if tab == 'compose' %}active{% endif %}">📝 Galmee Erguu <span class="badge badge-success">{{ sent_count|default:0 }}</span></a>
+    <a href="/?tab=inbox" class="{% if tab == 'inbox' %}active{% endif %}">📥 Inbox <span class="badge">{{ inbox_count|default:0 }}</span></a>
+    <a href="/?tab=sent" class="{% if tab == 'sent' %}active{% endif %}">📤 Sent Status <span class="badge badge-primary">{{ tracking_count|default:0 }}</span></a>
+    <a href="/?tab=appointment" class="{% if tab == 'appointment' %}active{% endif %}">📅 Beellama <span class="badge badge-warning">{{ appointment_count|default:0 }}</span></a>
+    <a href="/?tab=decision" class="{% if tab == 'decision' %}active{% endif %}">⚖️ Murtii <span class="badge badge-danger">{{ decision_count|default:0 }}</span></a>
+    <a href="/?tab=dms" class="{% if tab == 'dms' %}active{% endif %}">📁 DMS Kuusaa Ragaa <span class="badge">{{ dms_count|default:0 }}</span></a>
+    <a href="{% url 'logout' %}" class="logout-btn">🚪 Ba'i (Logout)</a>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <h1>Sirna E-Faayiliingii (FDMS2)</h1>
+      <div>Dhaabbata: <b>{{ dhaabbata.maqaa }}</b> | Fayyadamaa: <b>{{ user.username }}</b></div>
+    </div>
+
+    <div class="content">
+      {% if tab == 'dashboard' %}
+      <div class="box">
+        <h2>Baga Gara Sirna E-Faayiliingii Mana Murtii Aanaa Nageellee Arsiitti Nagaan Dhuftan</h2>
+        <p style="color: #666; margin-top: 5px;">Qajeelcha Poolisii, Waajjira Abbaa Alangaa fi Mana Murtii walqunnamsiisuu.</p>
+      </div>
+      {% endif %}
+
+      <!-- HIDHAMAA & WEBCAM -->
+      {% if tab == 'hidhamaa' %}
+      <div class="box">
+        <div class="search-container">
+          <h3>📸 Galmee Hidhamaa Haaraa & Suuraa Kaasu</h3>
+          <input type="text" id="searchHidhamaa" class="search-input" placeholder="🔍 Lakk. Galmee ykn Maqaa barbaadi..." onkeyup="filterTable('searchHidhamaa', 'hidhamaaTable')">
+        </div>
+        <form action="{% url 'hidhamaa_galchu' %}" method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="form-grid">
+            <div class="form-group"><label>Guutummaa Maqaa Hidhamaa:</label><input type="text" name="guutummaa_maqaa" required></div>
+            <div class="form-group"><label>Lakk. ID / Waraqaa Eenyummaa:</label><input type="text" name="lakkoofsa_id"></div>
+          </div>
+          <div class="form-group">
+            <label>Suuraa Fuudhu (Webcam):</label>
+            <div style="display: flex; gap: 15px; align-items: center;">
+              <video id="webcam" width="280" height="210" autoplay style="border: 1px solid #ccc; background: #000;"></video>
+              <canvas id="canvas" width="280" height="210" style="display:none;"></canvas>
+              <div>
+                <button type="button" class="btn btn-primary" onclick="takeSnapshot()">📸 Suuraa Kaasi</button>
+                <p id="snapshotStatus" style="color: green; margin-top: 5px; font-weight: bold;"></p>
+              </div>
+            </div>
+            <input type="hidden" name="suuraa_base64" id="suuraa_base64">
+          </div>
+          <div class="form-group"><label>Seenaa fi Sababa To'annoo:</label><textarea name="seenaa_fi_sababa_toonannoo" rows="3" required></textarea></div>
+          <button type="submit" class="btn btn-success">💾 Hidhamaa Galmeessi</button>
+        </form>
+
+        <h4 style="margin-top: 25px;">Tarree Hidhamatoota Galmaa'anii</h4>
+        <table id="hidhamaaTable">
+          <thead><tr><th>Suuraa</th><th>Maqaa</th><th>ID</th><th>Sababa To'annoo</th><th>Qorataa</th></tr></thead>
+          <tbody>
+            {% for h in hidhamaa_list %}
+            <tr>
+              <td>{% if h.suuraa_hidhamaa %}<img src="{{ h.suuraa_hidhamaa.url }}" width="50" style="border-radius:4px;">{% else %}-{% endif %}</td>
+              <td><b>{{ h.guutummaa_maqaa }}</b></td>
+              <td>{{ h.lakkoofsa_id }}</td>
+              <td>{{ h.seenaa_fi_sababa_toonannoo }}</td>
+              <td>{{ h.qorataa_galche.username }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" style="text-align:center;">Hidhamaan galmaa'e hin jiru.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <script>
+        navigator.mediaDevices.getUserMedia({ video: true })
+          .then(stream => { document.getElementById('webcam').srcObject = stream; })
+          .catch(err => { console.error("Kamera argachuun hin danda'amne"); });
+        function takeSnapshot() {
+          let video = document.getElementById('webcam');
+          let canvas = document.getElementById('canvas');
+          canvas.getContext('2d').drawImage(video, 0, 0, 280, 210);
+          document.getElementById('suuraa_base64').value = canvas.toDataURL('image/png');
+          document.getElementById('snapshotStatus').innerText = "✔️ Suuraan kaafameera!";
+        }
+      </script>
+      {% endif %}
+
+      <!-- EERUU & WORKFLOW -->
+      {% if tab == 'eeruu_list' %}
+      <div class="box">
+        <div class="search-container">
+          <h3>⚖️ Adeemsa Eeruu, Qorataa, Inspector & Abbaa Alangaa</h3>
+          <input type="text" id="searchEeruu" class="search-input" placeholder="🔍 Lakk. Galmee ykn Mataduree barbaadi..." onkeyup="filterTable('searchEeruu', 'eeruuTable')">
+        </div>
+        <table id="eeruuTable">
+          <thead><tr><th>Mataduree Eeruu</th><th>Kutaa</th><th>Haala</th><th>Tarkaanfii / Mirkaneessa</th></tr></thead>
+          <tbody>
+            {% for e in eeruu_list %}
+            <tr>
+              <td><b>{{ e.mataduree_eeruu }}</b><br><small>{{ e.ibsa_eeruu }}</small></td>
+              <td>{{ e.get_kutaa_display }}</td>
+              <td><span class="status">{{ e.get_haala_display }}</span></td>
+              <td>
+                <div style="background: #f8fafc; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                  <form action="{% url 'eeruu_workflow_action' e.id %}" method="POST">
+                    {% csrf_token %}
+                    {% if e.haala == 'EERUU_FUUDHAME' %}
+                      <input type="hidden" name="gocha" value="SEND_TO_INSPECTOR">
+                      <input type="text" name="qorataa_signature" placeholder="Mallattoo Qorataa (Maqaa)" required style="margin-bottom:4px; padding:4px; width:100%;">
+                      <button type="submit" class="btn btn-primary" style="width:100%;">📤 Inspector-tti ergi</button>
+                    {% elif e.haala == 'INSPEKTORAN_MIRKANAWEE' %}
+                      <input type="hidden" name="gocha" value="INSPECTOR_APPROVE">
+                      <input type="text" name="yaada_inspector" placeholder="Yaada Inspector..." required style="margin-bottom:4px; padding:4px; width:100%;">
+                      <button type="submit" class="btn btn-success" style="width:100%;">✔️ Inspector Mirkaneessi (Abbaa Alangaa)</button>
+                    {% elif e.haala == 'ABBAA_ALANGAATTI_ERGAME' %}
+                      <input type="hidden" name="gocha" value="ABBAA_ALANGA_ASSIGN">
+                      <input type="text" name="lakkoofsa_galmee_mm" placeholder="Lakk. Galmee Mana Murtii" required style="margin-bottom:4px; padding:4px; width:100%;">
+                      <input type="date" name="guyyaa_beellamaa" required style="margin-bottom:4px; padding:4px; width:100%;">
+                      <button type="submit" class="btn btn-warning" style="width:100%;">⚖️ Lakk. Kennee Mana Murtiitti Darbi</button>
+                    {% else %}
+                      <b>Xumurameera (Lakk.MM: {{ e.lakkoofsa_galmee_mm }})</b>
+                    {% endif %}
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" style="text-align:center;">Eeruun galmaa'e hin jiru.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+
+      <!-- COMPOSE (Galmee Erguu - Sirreeffama: Maqaa Himataa, Himatamaa, Lakk. Galmee dabalamee, Ibsa dabalataa haqameera) -->
+      {% if tab == 'compose' %}
+      <div class="box">
+        <h3>📝 Galmee Haaraa Erguu (PDF Qofa)</h3>
+        <form action="{% url 'galmee_erguu' %}" method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Gara Dhaabbataa:</label>
+              <select name="dhaabbata_fudhatu" required>
+                <option value="">-- Dhaabbata Filadhu --</option>
+                {% for d in dhaabbilee_biroo %}<option value="{{ d.id }}">{{ d.maqaa }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Kutaa:</label>
+              <select name="kutaa" required>
+                <option value="YAKKA">Yakka</option>
+                <option value="HARIIROO">Hariiroo Hawaasaa</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tajaajila:</label>
+              <select name="tajaajila" required>
+                <option value="GALMEE_QORANNOO">Galmee qorannoo</option>
+                <option value="HIMATA_ERGUU">Himata erguu</option>
+                <option value="MURTII">Murtii</option>
+                <option value="XALAYAA">Xalayaa gara garaa</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Lakk. Galmee:</label>
+              <input type="text" name="lakkoofsa_galmee" placeholder="Lakkoofsa galmee galchaa..." required>
+            </div>
+            <div class="form-group">
+              <label>Maqaa Himataa:</label>
+              <input type="text" name="maqaa_himataa" placeholder="Maqaa guutuu himataa..." required>
+            </div>
+            <div class="form-group">
+              <label>Maqaa Himatamaa:</label>
+              <input type="text" name="maqaa_himatamaa" placeholder="Maqaa guutuu himatamaa..." required>
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+              <label>Faayila (PDF):</label>
+              <input type="file" name="faayila" accept=".pdf" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-success" style="margin-top: 10px;">📤 Galmee Ergi</button>
+        </form>
+      </div>
+      {% endif %}
+
+      <!-- INBOX -->
+      {% if tab == 'inbox' %}
+      <div class="box">
+        <div class="search-container">
+          <h3>📥 Inbox</h3>
+          <input type="text" id="searchInbox" class="search-input" placeholder="🔍 Lakk. Galmee ykn Dhaabbata barbaadi..." onkeyup="filterTable('searchInbox', 'inboxTable')">
+        </div>
+        <table id="inboxTable">
+          <thead><tr><th>Ergaa Kan Erge</th><th>Kutaa & Tajaajila</th><th>Faayila</th><th>Haala</th><th>Tarkaanfii</th></tr></thead>
+          <tbody>
+            {% for doc in inbox_docs %}
+            <tr>
+              <td><b>{{ doc.dhaabbata_erge.maqaa }}</b><br><small>{{ doc.guyyaa_uumame|date:"d/m/Y H:i" }}</small></td>
+              <td><b>{{ doc.get_kutaa_display }}</b><br>{{ doc.get_tajaajila_display }}</td>
+              <td><a href="{{ doc.faayila.url }}" target="_blank" class="btn btn-primary" style="padding:4px 8px;">PDF Bani</a></td>
+              <td><span class="status">{{ doc.get_haala_display }}</span></td>
+              <td>
+                {% if doc.haala == 'PENDING' %}
+                <form action="{% url 'galmee_ilaaluu_action' doc.id %}" method="POST" style="background:#f8fafc; padding:8px; border:1px solid #cbd5e1;">
+                  {% csrf_token %}
+                  <input type="hidden" name="gocha" value="ACCEPT">
+                  <input type="text" name="lakkoofsa_galmee_mm" placeholder="Lakk. Galmee" required style="margin-bottom:4px; width:100%; padding:4px;">
+                  <input type="date" name="guyyaa_beellamaa" required style="margin-bottom:4px; width:100%; padding:4px;">
+                  <select name="sababa_beellamaa" required style="margin-bottom:4px; width:100%; padding:4px;">
+                    <option value="QORANNOOF">Qorannoof</option>
+                    <option value="MURTIIF">Murtiif</option>
+                  </select>
+                  <button type="submit" class="btn btn-success" style="width:100%;">✔️ Mirkaneessi</button>
+                </form>
+                {% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" style="text-align:center;">Galmeen dhufe hin jiru.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+
+      <!-- SENT STATUS -->
+      {% if tab == 'sent' %}
+      <div class="box">
+        <div class="search-container">
+          <h3>📤 Sent Status (Galmeewwan Ergaman)</h3>
+          <input type="text" id="searchSent" class="search-input" placeholder="🔍 Lakk. Galmee ykn Dhaabbata barbaadi..." onkeyup="filterTable('searchSent', 'sentTable')">
+        </div>
+        <table id="sentTable">
+          <thead><tr><th>Gara Dhaabbataa</th><th>Kutaa & Tajaajila</th><th>Guyyaa Ergame</th><th>Haala (Status)</th><th>Faayila</th></tr></thead>
+          <tbody>
+            {% for s in sent_docs %}
+            <tr>
+              <td><b>{{ s.dhaabbata_fudhatu.maqaa }}</b></td>
+              <td>{{ s.get_kutaa_display }} - {{ s.get_tajaajila_display }}</td>
+              <td>{{ s.guyyaa_uumame|date:"d/m/Y H:i" }}</td>
+              <td><span class="status">{{ s.get_haala_display }}</span></td>
+              <td><a href="{{ s.faayila.url }}" target="_blank" class="btn btn-primary" style="padding:4px 8px;">PDF Bani</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" style="text-align:center;">Galmeen ergames ta'e hordoffiin hin jiru.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+
+      <!-- BEELLAMA (APPOINTMENT) -->
+      {% if tab == 'appointment' %}
+      <div class="box">
+        <div class="search-container">
+          <h3>📅 Beellamoota Qabaman</h3>
+          <input type="text" id="searchAppointment" class="search-input" placeholder="🔍 Lakk. Galmee ykn Sababa beellamaa barbaadi..." onkeyup="filterTable('searchAppointment', 'appointmentTable')">
+        </div>
+        <table id="appointmentTable">
+          <thead><tr><th>Lakk. Galmee / Mata-duree</th><th>Guyyaa Beellamaa</th><th>Sababa Beellamaa</th><th>Haala</th></tr></thead>
+          <tbody>
+            {% for a in appointment_list %}
+            <tr>
+              <td><b>{{ a.lakkoofsa_galmee_mm|default:a.mataduree_eeruu }}</b></td>
+              <td>{{ a.guyyaa_beellamaa|date:"d/m/Y" }}</td>
+              <td>{{ a.sababa_beellamaa }}</td>
+              <td><span class="status">Qabameera</span></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" style="text-align:center;">Beellamni qabame hin jiru.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+
+      <!-- MURTII (DECISION) -->
+      {% if tab == 'decision' %}
+      <div class="box">
+        <div class="search-container">
+          <h3>⚖️ Murtiiwwan Kennaaman</h3>
+          <input type="text" id="searchDecision" class="search-input" placeholder="🔍 Lakk. Galmee ykn Qabiyyee murtii barbaadi..." onkeyup="filterTable('searchDecision', 'decisionTable')">
+        </div>
+        <table id="decisionTable">
+          <thead><tr><th>Lakk. Galmee</th><th>Gosa Kutaa</th><th>Guyyaa Murtichi Kenname</th><th>Faayila Murtii</th></tr></thead>
+          <tbody>
+            {% for d in decision_list %}
+            <tr>
+              <td><b>{{ d.lakkoofsa_galmee_mm }}</b></td>
+              <td>{{ d.get_kutaa_display }}</td>
+              <td>{{ d.guyyaa_murtii|date:"d/m/Y" }}</td>
+              <td><a href="{{ d.faayila.url }}" target="_blank" class="btn btn-primary" style="padding:4px 8px;">Murtii Bani (PDF)</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" style="text-align:center;">Murtiiwwan galmaa'an hin jiru.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+
+      <!-- DMS -->
+      {% if tab == 'dms' %}
+      <div class="box">
+        <div class="search-container">
+          <h3>📁 DMS Kuusaa Ragaa</h3>
+          <input type="text" id="searchDms" class="search-input" placeholder="🔍 Lakk. Galmee barbaadi..." onkeyup="filterTable('searchDms', 'dmsTable')">
+        </div>
+        <form action="{% url 'dms_add_file' %}" method="POST" enctype="multipart/form-data" style="margin-bottom:20px;">
+          {% csrf_token %}
+          <div class="form-grid">
+            <div class="form-group"><label>Kutaa:</label><select name="kutaa"><option value="YAKKA">Yakka</option><option value="HARIIROO">Hariiroo Hawaasaa</option></select></div>
+            <div class="form-group"><label>Lakk. Galmee:</label><input type="text" name="lakkoofsa_galmee" required></div>
+            <div class="form-group" style="grid-column: span 2;"><label>Faayila (PDF):</label><input type="file" name="faayila" accept=".pdf" required></div>
+          </div>
+          <button type="submit" class="btn btn-success">💾 Save PDF</button>
+        </form>
+        <table id="dmsTable">
+          <thead><tr><th>Lakk. Galmee</th><th>Kutaa</th><th>Guyyaa</th><th>Faayila</th></tr></thead>
+          <tbody>
+            {% for dms in dms_docs %}
+            <tr><td><b>{{ dms.lakkoofsa_galmee }}</b></td><td>{{ dms.get_kutaa_display }}</td><td>{{ dms.guyyaa_galmaawe|date:"d/m/Y" }}</td><td><a href="{{ dms.faayila.url }}" target="_blank" class="btn btn-primary" style="padding:4px 8px;">Bani</a></td></tr>
+            {% empty %}
+            <tr><td colspan="4" style="text-align:center;">Galmeen DMS hin jiru.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <!-- JavaScript for Live Table Filtering (Search Bar) -->
+  <script>
+    function filterTable(inputId, tableId) {
+      let input = document.getElementById(inputId);
+      let filter = input.value.toLowerCase();
+      let table = document.getElementById(tableId);
+      if (!table) return;
+      let tr = table.getElementsByTagName("tr");
+      for (let i = 1; i < tr.length; i++) {
+        let td = tr[i].getElementsByTagName("td");
+        let found = false;
+        for (let j = 0; j < td.length; j++) {
+          if (td[j]) {
+            let txtValue = td[j].textContent || td[j].innerText;
+            if (txtValue.toLowerCase().indexOf(filter) > -1) {
+              found = true;
+              break;
+            }
+          }
+        }
+        tr[i].style.display = found ? "" : "none";
+      }
+    }
+  </script>
+</body>
+</html>
