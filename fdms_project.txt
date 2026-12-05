@@ -1,0 +1,22 @@
+fdms_project/
+│
+├── manage.py
+├── fdms_project/         # Settings fi URLs
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+│
+├── core/                 # App keenya (Models, Views, Forms)
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── models.py
+│   ├── views.py
+│   └── urls.py
+│
+├── templates/            # Fuulota HTML (Frontend)
+│   ├── base.html
+│   ├── dashboard.html
+│   └── ergaa_galchuu.html
+│
+└── media/                # Kuusaa Faayiloota (PDF, Scan)
