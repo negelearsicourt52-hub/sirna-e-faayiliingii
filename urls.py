@@ -1,5 +1,4 @@
 from django.urls import path
-from core.views import (
     dashboard,
     galmee_erguu,
     galmee_ilaaluu_action,
