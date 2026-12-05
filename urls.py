@@ -1,5 +1,5 @@
 from django.urls import path
-    dashboard,
+from views import dashboard,
     galmee_erguu,
     galmee_ilaaluu_action,
     dms_add_file,
