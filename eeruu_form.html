@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <title>Unkaa Eeruu, Iyyannoo fi Himannaa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container my-5">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h3>Unkaa Eeruu, Iyyannoo fi Himannaa Yakkaa/Balaa Konkolaataa</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <h5 class="text-secondary mt-3">1. Odeeffannoo Eeruu/Iyyata Kennaa</h5>
+                    <hr>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Kutaa:</label>
+                            {{ form.kutaa }}
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label">Maqaa Eeruu / Iyyata Kennaa:</label>
+                            {{ form.maqaa_eeruu_kennaa }}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Saala:</label>
+                            {{ form.saala }}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Umurii:</label>
+                            {{ form.umurii }}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Sadarkaa Barnootaa:</label>
+                            {{ form.sad_barnootaa }}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Sabummaa:</label>
+                            {{ form.sabummaa }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Lamummaa:</label>
+                            {{ form.lamummaa }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Amantaa:</label>
+                            {{ form.amantaa }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Hojii:</label>
+                            {{ form.hojii }}
+                        </div>
+                    </div>
+
+                    <h6 class="text-muted mt-4">Teessoo Eeruu Kennaa:</h6>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Naannoo:</label>
+                            {{ form.naannoo }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Godina:</label>
+                            {{ form.godina }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Aanaa:</label>
+                            {{ form.aanaa }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Magaalaa:</label>
+                            {{ form.magaalaa }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Ganda:</label>
+                            {{ form.ganda }}
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Lakk. Manaa:</label>
+                            {{ form.lakk_manaa }}
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Lakk. Bilbilaa:</label>
+                            {{ form.lakk_bilbilaa }}
+                        </div>
+                    </div>
+
+                    <h5 class="text-secondary mt-4">2. Gosa Yakkaa fi Yeroo Raawwii</h5>
+                    <hr>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Gosa Yakkaa:</label>
+                            {{ form.gosa_yakkaa }}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Guyyaa Itti Raawwate:</label>
+                            {{ form.guyyaa_raawwate }}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Sa'aa Itti Raawwate:</label>
+                            {{ form.saaa_raawwate }}
+                        </div>
+                    </div>
+
+                    <h5 class="text-secondary mt-4">3. Iddoo Yakkii Itti Rawwate</h5>
+                    <hr>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Godina:</label>
+                            {{ form.iddoo_godina }}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Aanaa:</label>
+                            {{ form.iddoo_aanaa }}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Ganda:</label>
+                            {{ form.iddoo_ganda }}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Iddoo Addaa:</label>
+                            {{ form.iddoo_addaa }}
+                        </div>
+                    </div>
+
+                    <h5 class="text-secondary mt-4">4. Haala Raawwii Yakkichaa fi Miidhaa Qaqqabe</h5>
+                    <hr>
+                    <div class="mb-3">
+                        {{ form.haala_raawwii_yakkichaa }}
+                    </div>
+
+                    <h5 class="text-secondary mt-4">5. Ragaalee fi Shakamtoota</h5>
+                    <hr>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Ragaa Namootaa (Maqaa fi Teessoo):</label>
+                            {{ form.ragaa_namootaa }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Ragaa Gara Biraa / Teeknikaa:</label>
+                            {{ form.ragaa_teeknikaa }}
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Shakamtoota Teessoo Sanii Waliin:</label>
+                            {{ form.shakamtoota }}
+                        </div>
+                    </div>
+
+                    <h5 class="text-secondary mt-4">6. Faayila Eeruu</h5>
+                    <hr>
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Faayila Eeruu (PDF):</label>
+                            {{ form.faayila_eeruu }}
+                        </div>
+                    </div>
+
+                    <div class="mt-4 text-center">
+                        <button type="submit" class="btn btn-primary btn-lg px-5">Galmeessi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
