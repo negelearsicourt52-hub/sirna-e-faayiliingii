@@ -8,7 +8,6 @@ from views import dashboard,
     hidhamaa_galchu,
     eeruu_workflow_action,
     eeruu_form_view,
-)
 
 urlpatterns = [
     path('', dashboard, name='dashboard'),
