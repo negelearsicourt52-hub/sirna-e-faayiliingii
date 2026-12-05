@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-+yf=)36o&*qk&3b^a5*li^v98fm79#knv-pbc-%9rw@(-&9u4&
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -50,7 +50,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'fdms_project.urls'
+ROOT_URLCONF = 'urls'
 
 TEMPLATES = [
     {
@@ -67,7 +67,7 @@ TEMPLATES = [
         },
     },
 ]
-WSGI_APPLICATION = 'fdms_project.wsgi.application'
+WSGI_APPLICATION = 'wsgi.application'
 
 
 # Database
