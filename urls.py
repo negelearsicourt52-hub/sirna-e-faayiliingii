@@ -1,5 +1,6 @@
 from django.urls import path
-from views import dashboard,
+from core.views import (
+    dashboard,
     galmee_erguu,
     galmee_ilaaluu_action,
     dms_add_file,
@@ -8,6 +9,7 @@ from views import dashboard,
     hidhamaa_galchu,
     eeruu_workflow_action,
     eeruu_form_view,
+)
 
 urlpatterns = [
     path('', dashboard, name='dashboard'),
