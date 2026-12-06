@@ -1,8 +1,7 @@
-from django.urls import path
-from . import views
+from django.contrib import admin
+from django.urls import path, include
 
 urlpatterns = [
-    path('', views.dashboard, name='dashboard'),
-    path('erguu/', views.dokumentii_erguu, name='dokumentii_erguu'),
-    path('mirkaneessuu/<int:pk>/', views.dokumentii_mirkaneessuu, name='dokumentii_mirkaneessuu'),
+    path('admin/', admin.site.urls),
+    path('', include('core.urls')),
 ]
