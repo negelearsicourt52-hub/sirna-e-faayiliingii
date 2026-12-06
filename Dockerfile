@@ -3,4 +3,4 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-CMD ["gunicorn", "--bind", "0.0.0.0:10000", "wsgi:application"]
+CMD ["sh", "-c", "gunicorn fdms.wsgi:application --bind 0.0.0.0:${PORT:-8000}"]
