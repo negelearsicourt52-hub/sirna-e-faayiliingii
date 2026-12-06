@@ -1,5 +1,5 @@
 """
-WSGI config for fdms_project project.
+WSGI config for fdms_project.
 
 It exposes the WSGI callable as a module-level variable named ``application``.
 
